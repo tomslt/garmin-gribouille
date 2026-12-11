@@ -1,0 +1,50 @@
+<settings>
+    <setting propertyKey="@Properties.showSteps" title="@Strings.OptSteps">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.showWeather" title="@Strings.OptWeather">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.showCalories" title="@Strings.OptCalories">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.showHeartRate" title="@Strings.OptHeartRate">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.palette" title="@Strings.OptPalette">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.PalFeutres</listEntry>
+            <listEntry value="1">@Strings.PalChaud</listEntry>
+            <listEntry value="2">@Strings.PalFroid</listEntry>
+            <listEntry value="3">@Strings.PalBleu</listEntry>
+            <listEntry value="4">@Strings.PalBlanc</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.irregularity" title="@Strings.OptIrregularity">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.IrrSage</listEntry>
+            <listEntry value="1">@Strings.IrrNormal</listEntry>
+            <listEntry value="2">@Strings.IrrFou</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.timeSize" title="@Strings.OptTimeSize">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.SizeS</listEntry>
+            <listEntry value="1">@Strings.SizeM</listEntry>
+            <listEntry value="2">@Strings.SizeL</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.timeFormat" title="@Strings.OptTimeFormat">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FmtAuto</listEntry>
+            <listEntry value="1">@Strings.Fmt12</listEntry>
+            <listEntry value="2">@Strings.Fmt24</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.redrawOnWake" title="@Strings.OptRedrawWake">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.redrawEveryMinute" title="@Strings.OptRedrawMinute">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

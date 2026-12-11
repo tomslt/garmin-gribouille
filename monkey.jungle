@@ -1,0 +1,2 @@
+# Gribouille - configuration de compilation Connect IQ
+project.manifest = manifest.xml

@@ -1,0 +1,14 @@
+# Sorties de compilation Connect IQ
+bin/
+gen/
+mir/
+*.prg
+*.prg.debug.xml
+*.iq
+# Cle developpeur : ne jamais publier
+*.der
+*.pem
+# Outils
+__pycache__/
+*.pyc
+tools/preview/out/

@@ -1,0 +1,17 @@
+{
+  "name": "gribouille-verify",
+  "private": true,
+  "type": "module",
+  "description": "Verifications du cadran Gribouille sans SDK : analyse syntaxique, analyse statique, execution du code Monkey C par un mini-interpreteur.",
+  "scripts": {
+    "syntaxe": "node parse_check.mjs ../../source",
+    "statique": "node static_check.mjs ../../source",
+    "parite": "python3 ../preview/dump_cases.py /tmp/gribouille_cases.json && node compare.mjs /tmp/gribouille_cases.json f32",
+    "simulation": "node simulate.mjs /tmp/gribouille_frames.json && python3 ../preview/render_frames.py /tmp/gribouille_frames.json simulation.png 4",
+    "tout": "npm run syntaxe && npm run statique && npm run parite && npm run simulation"
+  },
+  "dependencies": {
+    "@markw65/prettier-plugin-monkeyc": "^1.0.70",
+    "prettier": "^3.0.0"
+  }
+}

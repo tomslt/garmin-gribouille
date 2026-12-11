@@ -1,0 +1,33 @@
+<strings>
+    <string id="AppName">Gribouille</string>
+    <string id="SettingsTitle">Gribouille</string>
+
+    <string id="OptSteps">Pas</string>
+    <string id="OptWeather">Météo</string>
+    <string id="OptCalories">Calories</string>
+    <string id="OptHeartRate">Fréquence cardiaque</string>
+    <string id="OptPalette">Couleurs</string>
+    <string id="OptIrregularity">Irrégularité</string>
+    <string id="OptTimeSize">Taille de l'heure</string>
+    <string id="OptTimeFormat">Format de l'heure</string>
+    <string id="OptRedrawWake">Nouveau dessin au poignet</string>
+    <string id="OptRedrawMinute">Nouveau dessin chaque minute</string>
+
+    <string id="PalFeutres">Feutres</string>
+    <string id="PalChaud">Chaud</string>
+    <string id="PalFroid">Froid</string>
+    <string id="PalBleu">Bleu</string>
+    <string id="PalBlanc">Blanc</string>
+
+    <string id="IrrSage">Sage</string>
+    <string id="IrrNormal">Normal</string>
+    <string id="IrrFou">Gribouillis</string>
+
+    <string id="SizeS">Petite</string>
+    <string id="SizeM">Moyenne</string>
+    <string id="SizeL">Grande</string>
+
+    <string id="FmtAuto">Comme la montre</string>
+    <string id="Fmt12">12 h</string>
+    <string id="Fmt24">24 h</string>
+</strings>

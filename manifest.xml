@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <!--
+        Gribouille : l'heure dessinee au feutre par un enfant.
+        Cadran Connect IQ pour Garmin Forerunner 265 (416 x 416 AMOLED).
+    -->
+    <iq:application id="9bd58993-b471-4424-aecd-287707faede7" type="watchface" name="@Strings.AppName" entry="GribouilleApp" launcherIcon="@Drawables.LauncherIcon" minSdkVersion="3.2.0">
+        <iq:products>
+            <iq:product id="fr265"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages/>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
