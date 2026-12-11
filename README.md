@@ -64,6 +64,9 @@ par un moteur procédural** et **redessiné à chaque minute et à chaque lever 
 
 ### 3. Tester dans le simulateur
 
+- **Mac, sans rien taper** : une fois `bin/Gribouille.prg` compilé, double-clic sur
+  **`Lancer dans le simulateur.command`** (il retrouve le SDK actif tout seul). Si macOS bloque le script,
+  clic droit › Ouvrir.
 - **VS Code** : `Run › Run Without Debugging`, choisir la Forerunner 265.
 - **Terminal** : lancer `connectiq` (le simulateur), puis `monkeydo bin/Gribouille.prg fr265`.
 
@@ -135,5 +138,6 @@ dans `Prefs.load()`, une ligne dans `SettingsMenu`.
 
 ## Vérifications
 
-Voir [docs/TESTS.md](docs/TESTS.md) : ce qui a été vérifié, comment, et ce qui reste à contrôler dans le simulateur
-Garmin et sur la montre.
+**État** : le projet compile sans erreur avec le SDK Connect IQ 9.3.1 pour la Forerunner 265
+(`BUILD SUCCESSFUL`). Voir [docs/TESTS.md](docs/TESTS.md) : ce qui a été vérifié, comment, et ce qui reste à
+contrôler dans le simulateur Garmin et sur la montre.

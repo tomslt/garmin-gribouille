@@ -1,14 +1,25 @@
 # Vérifications — état au 11 décembre 2026
 
-## Pourquoi pas encore de compilation officielle
+## 0. Compilation officielle : réussie
 
-Le SDK Connect IQ n'a pas pu être installé dans l'environnement de développement utilisé :
-le site de téléchargement Garmin y était inaccessible, et les fichiers de la Forerunner 265 ne
-s'obtiennent qu'avec le SDK Manager, connecté à un compte Garmin. **Le projet n'a donc pas encore été
-compilé par `monkeyc` ni lancé dans le simulateur officiel.** Pour compenser, il a été vérifié de
-quatre façons indépendantes, détaillées ci-dessous.
+| | |
+|---|---|
+| SDK | Connect IQ **9.3.1** (installé avec le SDK Manager), profil officiel **Forerunner 265** (`fr265`) |
+| Compilateur | `monkeybrains.jar` du SDK (= `monkeyc`), Java 11, vérificateur de types au niveau par défaut |
+| Commande | `monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y developer_key.der -w` |
+| Résultat | **BUILD SUCCESSFUL**, 0 erreur, `bin/Gribouille.prg` = 139 996 octets |
+| Avertissements corrigés | « No supported languages » (langue `fre` ajoutée au manifeste), icône de lancement 70 × 70 au lieu de 60 × 60 (refaite) |
+| Avertissements restants | 43 × « Cannot determine if container access is using container type » : le vérificateur de types ne connaît pas le contenu des tableaux non typés (`items[i]`, `strokes[k]`…). Sans effet à l'exécution. |
 
-## 1. Ce qui a été vérifié
+Correctif nécessaire pour compiler : `monkey.jungle` précise maintenant `base.sourcePath = source` et
+`base.resourcePath = resources` (sinon le compilateur ramasse aussi les fichiers `.mc` d'exemple d'un
+SDK copié dans le dossier du projet).
+
+Avant cette compilation, le projet avait déjà été vérifié de quatre façons indépendantes, détaillées
+ci-dessous ; elles restent utiles car elles mesurent des choses que le compilateur ne voit pas
+(rendu, Always-On, nombre d'opérations).
+
+## 1. Ce qui a été vérifié sans le SDK
 
 ### a. Syntaxe — les 12 fichiers `.mc`
 Analyseur Monkey C open source (`@markw65/prettier-plugin-monkeyc`) : **12/12 fichiers valides**.
@@ -74,20 +85,22 @@ Aperçus 416 × 416 de toutes les configurations (`docs/images/`), comparés à 
 
 ## 2. Limites de ces vérifications
 
-L'interpréteur n'est pas la machine virtuelle Garmin. Il ne remplace pas :
-- le **vérificateur de types** du compilateur `monkeyc` (niveau par défaut « Gradual »),
+L'interpréteur n'est pas la machine virtuelle Garmin. Le vérificateur de types du compilateur est
+désormais passé (voir § 0), mais l'interpréteur ne remplace pas :
 - le **rendu réel** de l'anti-aliasing Garmin (épaisseurs et cercles à ±1 px près),
 - la **mesure exacte** de la mémoire (limite cadran : 128 Ko) et du watchdog,
 - le comportement réel des **capteurs, de la météo et du menu Personnaliser**.
 
 ## 3. À vérifier dans le simulateur Garmin (profil Forerunner 265)
 
-1. [ ] Compilation sans erreur : `monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y developer_key.der`.
-2. [ ] Lancement : le cadran s'affiche, pas d'erreur dans la console.
+1. [x] Compilation sans erreur avec le SDK 9.3.1 (§ 0).
+2. [ ] Lancement : le cadran s'affiche, pas d'erreur dans la console
+       (sur Mac : double-clic sur `Lancer dans le simulateur.command`).
 3. [ ] Plusieurs heures (réglage de l'heure du simulateur) : 1:05, 10:42, 12:00, 23:59, 0:00 ; format 12 h / 24 h.
 4. [ ] Changement de minute : nouveau dessin sans clignotement.
-5. [ ] Mode basse consommation (*Settings › Low Power Mode*) : heure réduite qui alterne haut / bas,
-       aucun avertissement anti-marquage (burn-in).
+5. [ ] Mode basse consommation (*Settings › Sleep Mode*, et *Display Mode* pour l'Always-On) :
+       heure réduite qui alterne haut / bas, aucun avertissement anti-marquage (burn-in),
+       carte de chaleur propre (*File › View Screen Heat Map*).
 6. [ ] Sortie de veille : nouvelle composition.
 7. [ ] Données simulées (activité, FC, météo) puis absentes : valeurs puis `--`.
 8. [ ] Réglages : *File › Edit Persistent Storage* (propriétés) et le menu Personnaliser (*Settings › Trigger App Settings*).
