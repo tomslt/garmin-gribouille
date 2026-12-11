@@ -4,7 +4,9 @@ Cadran **Connect IQ** (Monkey C) pour la **Garmin Forerunner 265** (écran rond 
 L'heure est écrite comme par un enfant de quatre ans avec des feutres : chaque chiffre est **tracé à la volée
 par un moteur procédural** et **redessiné à chaque minute et à chaque lever de poignet**. Aucune police n'est utilisée.
 
-![Aperçu](docs/images/apercu.png)
+![Gribouille dans le simulateur Garmin](docs/images/simulateur.png)
+
+*Captures du simulateur officiel Connect IQ, profil Forerunner 265.*
 
 > Projet personnel inspiré du cadran « CIAO CIAO » de Valerio Sommella. Le code, les squelettes de chiffres
 > et les icônes sont entièrement originaux : aucun élément de l'application d'origine n'est repris.
@@ -59,8 +61,9 @@ par un moteur procédural** et **redessiné à chaque minute et à chaque lever 
 - **VS Code** : ouvrir le dossier du projet › `Monkey C: Build for Device` › `fr265`.
 - **Terminal** (le dossier `bin` du SDK dans le PATH) :
   ```bash
-  monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y /chemin/vers/developer_key.der
+  monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y /chemin/vers/developer_key.der -r
   ```
+  `-r` produit la version pour la montre, sans informations de débogage (32 Ko au lieu de 140 Ko).
 
 ### 3. Tester dans le simulateur
 
@@ -129,17 +132,19 @@ dans `Prefs.load()`, une ligne dans `SettingsMenu`.
 
 - **Always-On** : l'heure seule, réduite et en traits fins, alterne chaque minute entre une position haute et une
   position basse qui ne se chevauchent jamais. C'est ce qui garantit la règle « aucun pixel allumé plus de 3 minutes »
-  (vérifié sur 60 minutes simulées : 1 minute maximum, luminance ≤ 2 %).
+  (vérifié sur 60 minutes simulées : 1 minute maximum, luminance ≤ 2 % ; puis par la simulation 24 h du
+  simulateur Garmin : aucun marquage détecté, luminance de crête 1 %).
 - **Réglages depuis le téléphone** : Garmin ne les propose que pour les cadrans installés depuis le Connect IQ Store.
   Installé à la main, Gribouille se règle donc sur la montre (menu *Personnaliser*), ce qui est prévu pour.
 - **Météo** : relue une fois par minute, fournie par le téléphone (Garmin Connect). Sans données : `?` et `--°`.
 - **Calories** : total du jour tel que l'affiche Garmin (métabolisme de base compris).
 - **Fréquence cardiaque** : valeur du capteur, sinon dernier échantillon valide.
-- **Nombre d'instructions** : une recomposition complète reste autour de 95 000 opérations pour une limite
-  Garmin de 240 000 sur la FR265 (mesure de l'interpréteur de `tools/verify`, à confirmer dans le simulateur).
+- **Mémoire et calcul** : dans le simulateur officiel, 30,5 Ko utilisés (pic 36,6 Ko) sur les 123,8 Ko
+  disponibles, et aucune alerte du watchdog, y compris pendant une simulation de 24 h en Always-On.
 
 ## Vérifications
 
-**État** : le projet compile sans erreur avec le SDK Connect IQ 9.3.1 pour la Forerunner 265
-(`BUILD SUCCESSFUL`). Voir [docs/TESTS.md](docs/TESTS.md) : ce qui a été vérifié, comment, et ce qui reste à
-contrôler dans le simulateur Garmin et sur la montre.
+**État** : le projet compile sans erreur avec le SDK Connect IQ 9.3.1 et fonctionne dans le simulateur
+officiel (profil Forerunner 265) : affichage, Always-On sans risque de marquage, menu de réglages, météo,
+unités, 12 h / 24 h, mémoire et watchdog. Reste à le valider sur la vraie montre.
+Détails dans [docs/TESTS.md](docs/TESTS.md).

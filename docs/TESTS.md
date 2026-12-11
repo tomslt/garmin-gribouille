@@ -7,7 +7,8 @@
 | SDK | Connect IQ **9.3.1** (installé avec le SDK Manager), profil officiel **Forerunner 265** (`fr265`) |
 | Compilateur | `monkeybrains.jar` du SDK (= `monkeyc`), Java 11, vérificateur de types au niveau par défaut |
 | Commande | `monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y developer_key.der -w` |
-| Résultat | **BUILD SUCCESSFUL**, 0 erreur, `bin/Gribouille.prg` = 139 996 octets |
+| Résultat | **BUILD SUCCESSFUL**, 0 erreur, version debug = 139 996 octets |
+| Version pour la montre | même commande avec `-r` (sans informations de débogage) : **BUILD SUCCESSFUL**, `bin/Gribouille.prg` = 32 316 octets |
 | Avertissements corrigés | « No supported languages » (langue `fre` ajoutée au manifeste), icône de lancement 70 × 70 au lieu de 60 × 60 (refaite) |
 | Avertissements restants | 43 × « Cannot determine if container access is using container type » : le vérificateur de types ne connaît pas le contenu des tableaux non typés (`items[i]`, `strokes[k]`…). Sans effet à l'exécution. |
 
@@ -15,11 +16,38 @@ Correctif nécessaire pour compiler : `monkey.jungle` précise maintenant `base.
 `base.resourcePath = resources` (sinon le compilateur ramasse aussi les fichiers `.mc` d'exemple d'un
 SDK copié dans le dossier du projet).
 
-Avant cette compilation, le projet avait déjà été vérifié de quatre façons indépendantes, détaillées
-ci-dessous ; elles restent utiles car elles mesurent des choses que le compilateur ne voit pas
-(rendu, Always-On, nombre d'opérations).
+## 1. Tests dans le simulateur officiel Connect IQ : réussis
 
-## 1. Ce qui a été vérifié sans le SDK
+Simulateur du SDK 9.3.1, profil **Forerunner 265 (API 5.2.0)**, le 11 décembre 2026. Cadran chargé avec
+`monkeydo` (via `Lancer dans le simulateur.command`), en version debug puis en version release.
+
+![Captures du simulateur](images/simulateur.png)
+
+| Test | Comment | Résultat |
+|---|---|---|
+| Lancement | `monkeydo bin/Gribouille.prg fr265` | cadran affiché, aucune erreur dans la console |
+| Mémoire | *File › View Memory* | **30,5 Ko / 123,8 Ko**, pic **36,6 Ko** (release ; 38,3 Ko en debug), code 14,8 Ko, aucune allocation de ressource par `onUpdate` |
+| Watchdog | toute la session (≈ 1 600 appels à `onUpdate`, dont 1 440 recompositions pendant la simulation 24 h) | aucune erreur « Code Executed Too Long » |
+| Profileur | *File › View Profiler* | composition de l'heure ≈ 1,7 ms en moyenne, dessin ≈ 16 ms (temps du simulateur sur Mac : indicatif, la montre est plus lente) |
+| Changement de minute | horloge réelle | nouveau dessin à chaque minute (2:46, 2:47, 2:48…) |
+| Always-On | *Settings › Display Mode › Always-On* | heure seule, réduite, traits fins atténués ; position basse aux minutes impaires, haute aux minutes paires ; nouveau dessin chaque minute |
+| Anti-marquage | *File › View Screen Heat Map* › simulation 24 h | « **no screen burn-in detected** », luminance de crête **1,00 %** (limite Garmin : 10 %) |
+| Lever de poignet | retour en *High Power* | nouvelle composition complète |
+| Menu Personnaliser | *Settings › Trigger App Settings*, boutons simulés | titre « Gribouille », libellés français ; *Pas* masqué, *Couleurs* → Chaud, *Irrégularité* → Gribouillis, appliqués dès le retour sur le cadran |
+| 12 h / 24 h | *Settings › Time Display* | 2:46 puis 14:53 ; les 4 chiffres tiennent dans le cercle |
+| Heure imposée | *Simulation › Time Simulation* | 10:42 (comme la capture de CIAO CIAO), puis 10:43, 10:44… |
+| Unités | *Settings › Units Display* | 61° en impérial, 16° en métrique |
+| Météo | *Settings › Set Weather* | partiellement nuageux 16 °C : soleil + nuage ; neige −4,6 °C : icône neige et « −5° » ; données indisponibles : « ? » et « --° ». Changement visible à la minute suivante (météo relue une fois par minute) |
+| Fréquence cardiaque | capteur simulé | 80 |
+| Pas, calories | valeurs du simulateur | 0, la valeur que renvoie le simulateur. Valeurs non nulles **non testées ici** : le tableau *Set Activity Monitor Info* n'a pas pu être modifié à distance (elles l'ont été dans le mini-simulateur, § 2 d) |
+| Version release | `monkeyc … -r` | BUILD SUCCESSFUL, 32 316 octets, même comportement |
+
+Résultats bruts : [mémoire](images/simulateur-memoire.png) · [anti-marquage](images/simulateur-burn-in.png).
+
+## 2. Ce qui avait été vérifié avant le SDK
+
+Ces vérifications restent utiles : elles mesurent des choses que le simulateur ne montre pas
+directement (parité exacte du rendu, durée d'allumage de chaque pixel, nombre d'opérations).
 
 ### a. Syntaxe — les 12 fichiers `.mc`
 Analyseur Monkey C open source (`@markw65/prettier-plugin-monkeyc`) : **12/12 fichiers valides**.
@@ -83,29 +111,13 @@ Garmin. Limite (« watchdog ») de la FR265 : **240 000** par appel. Marge ≈ �
 ### f. Rendu
 Aperçus 416 × 416 de toutes les configurations (`docs/images/`), comparés à la capture d'origine.
 
-## 2. Limites de ces vérifications
+## 3. Ce que le simulateur ne garantit pas
 
-L'interpréteur n'est pas la machine virtuelle Garmin. Le vérificateur de types du compilateur est
-désormais passé (voir § 0), mais l'interpréteur ne remplace pas :
-- le **rendu réel** de l'anti-aliasing Garmin (épaisseurs et cercles à ±1 px près),
-- la **mesure exacte** de la mémoire (limite cadran : 128 Ko) et du watchdog,
-- le comportement réel des **capteurs, de la météo et du menu Personnaliser**.
-
-## 3. À vérifier dans le simulateur Garmin (profil Forerunner 265)
-
-1. [x] Compilation sans erreur avec le SDK 9.3.1 (§ 0).
-2. [ ] Lancement : le cadran s'affiche, pas d'erreur dans la console
-       (sur Mac : double-clic sur `Lancer dans le simulateur.command`).
-3. [ ] Plusieurs heures (réglage de l'heure du simulateur) : 1:05, 10:42, 12:00, 23:59, 0:00 ; format 12 h / 24 h.
-4. [ ] Changement de minute : nouveau dessin sans clignotement.
-5. [ ] Mode basse consommation (*Settings › Sleep Mode*, et *Display Mode* pour l'Always-On) :
-       heure réduite qui alterne haut / bas, aucun avertissement anti-marquage (burn-in),
-       carte de chaleur propre (*File › View Screen Heat Map*).
-6. [ ] Sortie de veille : nouvelle composition.
-7. [ ] Données simulées (activité, FC, météo) puis absentes : valeurs puis `--`.
-8. [ ] Réglages : *File › Edit Persistent Storage* (propriétés) et le menu Personnaliser (*Settings › Trigger App Settings*).
-9. [ ] Mémoire (*File › View Memory*) : pic bien en dessous de 128 Ko.
-10. [ ] Profileur / watchdog : aucune erreur « Code Executed Too Long ».
+Le simulateur exécute le vrai `.prg` avec les limites de la FR265 (mémoire, watchdog, règles AMOLED),
+mais il tourne sur le processeur du Mac et avec des données simulées. Restent propres à la montre :
+- la **vitesse réelle** de dessin et la **consommation de batterie**,
+- l'aspect sur le **vrai écran AMOLED** (luminosité, lisibilité en plein soleil),
+- les **vraies données** : pas et calories non nuls, FC du capteur, météo transmise par le téléphone.
 
 ## 4. À vérifier sur la Forerunner 265
 
