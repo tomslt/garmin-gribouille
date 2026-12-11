@@ -65,8 +65,10 @@ par un moteur procédural** et **redessiné à chaque minute et à chaque lever 
 ### 3. Tester dans le simulateur
 
 - **Mac, sans rien taper** : une fois `bin/Gribouille.prg` compilé, double-clic sur
-  **`Lancer dans le simulateur.command`** (il retrouve le SDK actif tout seul). Si macOS bloque le script,
-  clic droit › Ouvrir.
+  **`Lancer dans le simulateur.command`**. Il retrouve le SDK actif, ouvre le simulateur s'il est fermé,
+  charge le cadran et le **recharge tout seul à chaque nouvelle compilation** tant que sa fenêtre reste
+  ouverte (sortie copiée dans `_sdk/lanceur.log`). Il lui faut Java : celui du Mac, ou un Java portable
+  (Temurin) décompressé dans `_sdk/jre`. Si macOS bloque le script, clic droit › Ouvrir.
 - **VS Code** : `Run › Run Without Debugging`, choisir la Forerunner 265.
 - **Terminal** : lancer `connectiq` (le simulateur), puis `monkeydo bin/Gribouille.prg fr265`.
 
