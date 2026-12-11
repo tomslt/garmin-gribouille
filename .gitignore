@@ -5,7 +5,8 @@ mir/
 *.prg
 *.prg.debug.xml
 *.iq
-# Cle developpeur : ne jamais publier
+# Copie locale du SDK + cle developpeur : ne jamais publier
+_sdk/
 *.der
 *.pem
 # Outils
