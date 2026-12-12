@@ -8,7 +8,7 @@
 | Compilateur | `monkeybrains.jar` du SDK (= `monkeyc`), Java 11, vérificateur de types au niveau par défaut |
 | Commande | `monkeyc -d fr265 -f monkey.jungle -o bin/Gribouille.prg -y developer_key.der -w` |
 | Résultat | **BUILD SUCCESSFUL**, 0 erreur, version debug = 139 996 octets |
-| Version pour la montre | même commande avec `-r` (sans informations de débogage) : **BUILD SUCCESSFUL**, `bin/Gribouille.prg` = 32 316 octets |
+| Version pour la montre | même commande avec `-r` (sans informations de débogage) : **BUILD SUCCESSFUL**, `bin/Gribouille.prg` = 32 316 octets (32 748 octets depuis l'ajout de l'unité de température, § 1 bis) |
 | Avertissements corrigés | « No supported languages » (langue `fre` ajoutée au manifeste), icône de lancement 70 × 70 au lieu de 60 × 60 (refaite) |
 | Avertissements restants | 43 × « Cannot determine if container access is using container type » : le vérificateur de types ne connaît pas le contenu des tableaux non typés (`items[i]`, `strokes[k]`…). Sans effet à l'exécution. |
 
@@ -43,6 +43,20 @@ Simulateur du SDK 9.3.1, profil **Forerunner 265 (API 5.2.0)**, le 11 décembre 
 | Version release | `monkeyc … -r` | BUILD SUCCESSFUL, 32 316 octets, même comportement |
 
 Résultats bruts : [mémoire](images/simulateur-memoire.png) · [anti-marquage](images/simulateur-burn-in.png).
+
+## 1 bis. Mise à jour du 12 décembre 2026 : réglage « Unité de température »
+
+Nouveau choix dans *Personnaliser* : Comme la montre · Celsius (°C) · Fahrenheit (°F). La météo est relue
+dès qu'un réglage change, sans attendre la minute suivante.
+
+![Unité de température](images/reglages-temperature.png)
+
+| Test | Résultat |
+|---|---|
+| Mini-simulateur (`npm run simulation`) | menu à 11 options ; le choix passe de Comme la montre à Celsius (°C) puis Fahrenheit (°F) ; montre en métrique et °F forcé : −4,6 °C donne 24° ; montre en impérial et « comme la montre » : 20 °C donne 68° ; montre en impérial et °C forcé : 20°, dans la même minute |
+| Compilation SDK 9.3.1 (`-r`) | BUILD SUCCESSFUL, 32 748 octets, mêmes 43 avertissements de type |
+| Simulateur officiel (FR265) | libellés « Celsius (°C) » et « Fahrenheit (°F) » bien affichés ; simulateur en métrique et °F forcé : 61° ; simulateur en impérial et °C forcé : 16° ; changement visible dès le retour sur le cadran ; mémoire 32,0 Ko |
+| Montre | nouvelle version copiée dans GARMIN › Apps avec OpenMTP |
 
 ## 2. Ce qui avait été vérifié avant le SDK
 

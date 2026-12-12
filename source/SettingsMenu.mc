@@ -20,6 +20,7 @@ class SettingsMenu extends WatchUi.Menu2 {
         addChoice(Rez.Strings.OptIrregularity, "irregularity");
         addChoice(Rez.Strings.OptTimeSize, "timeSize");
         addChoice(Rez.Strings.OptTimeFormat, "timeFormat");
+        addChoice(Rez.Strings.OptTempUnit, "tempUnit");
         addToggle(Rez.Strings.OptRedrawWake, "redrawOnWake", Prefs.redrawOnWake);
         addToggle(Rez.Strings.OptRedrawMinute, "redrawEveryMinute", Prefs.redrawEveryMinute);
     }

@@ -41,6 +41,13 @@
             <listEntry value="2">@Strings.Fmt24</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.tempUnit" title="@Strings.OptTempUnit">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TempAuto</listEntry>
+            <listEntry value="1">@Strings.TempC</listEntry>
+            <listEntry value="2">@Strings.TempF</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.redrawOnWake" title="@Strings.OptRedrawWake">
         <settingConfig type="boolean" />
     </setting>

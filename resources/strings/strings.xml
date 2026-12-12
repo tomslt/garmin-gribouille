@@ -10,6 +10,7 @@
     <string id="OptIrregularity">Irrégularité</string>
     <string id="OptTimeSize">Taille de l'heure</string>
     <string id="OptTimeFormat">Format de l'heure</string>
+    <string id="OptTempUnit">Unité de température</string>
     <string id="OptRedrawWake">Nouveau dessin au poignet</string>
     <string id="OptRedrawMinute">Nouveau dessin chaque minute</string>
 
@@ -30,4 +31,8 @@
     <string id="FmtAuto">Comme la montre</string>
     <string id="Fmt12">12 h</string>
     <string id="Fmt24">24 h</string>
+
+    <string id="TempAuto">Comme la montre</string>
+    <string id="TempC">Celsius (°C)</string>
+    <string id="TempF">Fahrenheit (°F)</string>
 </strings>

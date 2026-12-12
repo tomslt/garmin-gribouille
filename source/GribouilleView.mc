@@ -75,12 +75,14 @@ class GribouilleView extends WatchUi.WatchFace {
             }
             _lastMinute = minuteKey;
         }
-        // reglages modifies : tout recomposer
+        // reglages modifies : tout recomposer, et relire la meteo tout de
+        // suite (l'unite de temperature a pu changer)
         if (Prefs.version != _prefsVersion) {
             _prefsVersion = Prefs.version;
             _timeKey = "";
             _topKey = "";
             _botKey = "";
+            _weatherMinute = -1;
         }
 
         var ds = System.getDeviceSettings();

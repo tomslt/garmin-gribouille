@@ -50,7 +50,8 @@ module DataSource {
         return null;
     }
 
-    //! Meteo : [temperature dans l'unite de la montre ou null, icone].
+    //! Meteo : [temperature arrondie ou null, icone]. Unite : reglage
+    //! "Unite de temperature" (Prefs.tempUnit), sinon celle de la montre.
     function weather(hour) {
         if (!(Toybox has :Weather)) {
             return [null, Icons.UNKNOWN];
@@ -66,8 +67,8 @@ module DataSource {
         }
         var temp = null;
         if (cc.temperature != null) {
-            var tf = cc.temperature.toFloat();
-            if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) {
+            var tf = cc.temperature.toFloat();      // toujours en degres Celsius
+            if (useFahrenheit()) {
                 tf = tf * 9.0 / 5.0 + 32.0;
             }
             temp = (tf < 0) ? (tf - 0.5).toNumber() : (tf + 0.5).toNumber();
@@ -86,6 +87,17 @@ module DataSource {
             }
         }
         return [temp, icon];
+    }
+
+    //! Fahrenheit ? Choix de l'utilisateur, ou unite de la montre.
+    function useFahrenheit() {
+        if (Prefs.tempUnit == 1) {
+            return false;
+        }
+        if (Prefs.tempUnit == 2) {
+            return true;
+        }
+        return System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
     }
 
     //! Nuit ? Lever/coucher du soleil au lieu d'observation si possible,

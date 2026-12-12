@@ -7,6 +7,7 @@
     <property id="irregularity" type="number">1</property>
     <property id="timeSize" type="number">1</property>
     <property id="timeFormat" type="number">0</property>
+    <property id="tempUnit" type="number">0</property>
     <property id="redrawOnWake" type="boolean">true</property>
     <property id="redrawEveryMinute" type="boolean">true</property>
 </properties>

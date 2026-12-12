@@ -22,7 +22,7 @@ par un moteur procédural** et **redessiné à chaque minute et à chaque lever 
 | **Infos** | En haut : pas + température (icône météo selon les conditions, lune la nuit). En bas : calories + fréquence cardiaque. Icônes dessinées à la main. |
 | **Données honnêtes** | Une donnée indisponible affiche `--` (et `?` à la place de l'icône météo). Rien n'est jamais simulé. |
 | **Always-On** | Conforme aux règles AMOLED de Garmin (luminance < 10 %, aucun pixel allumé plus de 3 min). |
-| **Réglages** | 10 options modifiables **sur la montre**, même installé à la main. |
+| **Réglages** | 11 options modifiables **sur la montre**, même installé à la main. |
 | **Autonomie** | Aucune animation, aucun timer. Les tracés ne sont recalculés qu'aux changements (minute, poignet, valeur affichée). |
 
 ## Réglages (sur la montre : maintenir UP › Cadran › Gribouille › Personnaliser)
@@ -34,10 +34,13 @@ par un moteur procédural** et **redessiné à chaque minute et à chaque lever 
 | Irrégularité | Sage · Normal · Gribouillis |
 | Taille de l'heure | Petite · Moyenne · Grande |
 | Format de l'heure | Comme la montre · 12 h · 24 h |
+| Unité de température | Comme la montre · Celsius (°C) · Fahrenheit (°F) |
 | Nouveau dessin au poignet | oui / non |
 | Nouveau dessin chaque minute | oui / non |
 
 ![Réglages](docs/images/reglages.png)
+
+![Unité de température dans le menu de la montre (simulateur Garmin)](docs/images/reglages-temperature.png)
 
 ---
 

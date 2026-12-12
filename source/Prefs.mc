@@ -25,6 +25,7 @@ module Prefs {
     var irregularity = 1;       // 0 Sage, 1 Normal, 2 Gribouillis
     var timeSize = 1;           // 0 Petite, 1 Moyenne, 2 Grande
     var timeFormat = 0;         // 0 comme la montre, 1 = 12 h, 2 = 24 h
+    var tempUnit = 0;           // 0 comme la montre, 1 = degres Celsius, 2 = Fahrenheit
     var redrawOnWake = true;    // nouveau dessin a chaque lever de poignet
     var redrawEveryMinute = true; // nouveau dessin a chaque minute
 
@@ -40,6 +41,7 @@ module Prefs {
         irregularity = readNum("irregularity", 1, 2);
         timeSize = readNum("timeSize", 1, 2);
         timeFormat = readNum("timeFormat", 0, 2);
+        tempUnit = readNum("tempUnit", 0, 2);
         redrawOnWake = readBool("redrawOnWake", true);
         redrawEveryMinute = readBool("redrawEveryMinute", true);
         version += 1;
@@ -113,6 +115,8 @@ module Prefs {
             ids = [Rez.Strings.IrrSage, Rez.Strings.IrrNormal, Rez.Strings.IrrFou];
         } else if (key.equals("timeSize")) {
             ids = [Rez.Strings.SizeS, Rez.Strings.SizeM, Rez.Strings.SizeL];
+        } else if (key.equals("tempUnit")) {
+            ids = [Rez.Strings.TempAuto, Rez.Strings.TempC, Rez.Strings.TempF];
         } else {
             ids = [Rez.Strings.FmtAuto, Rez.Strings.Fmt12, Rez.Strings.Fmt24];
         }

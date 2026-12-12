@@ -13,3 +13,4 @@ _sdk/
 __pycache__/
 *.pyc
 tools/preview/out/
+node_modules/
